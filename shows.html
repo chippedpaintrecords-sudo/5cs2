@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Bitcount+Grid+Single&display=swap" rel="stylesheet">
+<title>5 cent sundays</title>
+<style>
+body {
+    background-color: #000;
+    font-family: "Bitcount Grid Single", Arial, sans-serif;
+    font-weight: 100;
+    color: white;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+    -webkit-font-smoothing: none;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.container {
+    max-width: 800px;
+    margin: 100px auto;
+    padding: 20px;
+    background-color: rgba(0, 0, 0, 0.0);
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+}
+
+h1 {
+    font-size: 3em;
+    margin-bottom: 20px;
+}
+
+p {
+    font-size: 1.2em;
+}
+
+.menu a {
+    display: inline-block;
+    margin-right: 20px;
+    text-decoration: none;
+    color: white; /* Menu link color */
+    font-size: 1.2em;
+    transition: color 0.35s ease;
+}
+
+.menu a:hover {
+    color: #ff2a2a; /* Hover color for menu links */
+}
+
+.section-title {
+    color: yellow;
+}
+
+.upcoming-shows {
+    margin-top: 20px;
+    text-align: left;
+}
+
+.upcoming-shows h2 {
+    margin-bottom: 10px;
+}
+
+.upcoming-shows p {
+    margin-bottom: 5px;
+}
+
+footer {
+    margin-top: 50px;
+    color: #999; /* Light gray color for footer text */
+}
+
+#header-image {
+    width: 100%;
+    height: auto;
+}
+
+#hit-counter {
+    font-size: 1.2em;
+    color: white;
+    margin-top: 20px;
+}
+</style>
+</head>
+<body>
+<div class="container">
+    <img id="header-image" src="./5csvfdgood.png" alt="5 cent sundays">
+    <div class="menu">
+        <a href="https://www.5centsundays.net/index.html">Home</a>
+        <a href="https://www.5centsundays.net/about1.html">About</a>
+        <a href="https://www.5centsundays.net/store.html">Merch</a>
+        <a href="https://www.5centsundays.net/shows.html">Shows</a>
+        <a href="mailto:chippedpaintrecords@gmail.com">Contact</a>
+    </div>
+    <div class="upcoming-shows">
+        <h2 class="section-title">Upcoming Shows</h2>
+        <p>No upcoming shows...</p>
+
+        <!-- Add more shows here -->
+    </div>
+</div>
+<footer>
+  &copy; 2024 5 Cent Sundays | Chipped Paint Records
+</footer>
+<title="website counter"><img src="https://counter11.optistats.ovh/private/freecounterstat.php?c=5xpskqsuhpy3xdahtbyzyac426xbd3g3" border="0" title="website counter" alt="website counter"></a>
+<!-- Three.js red starfield -->
+<script src="https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js"></script>
+<script>
+(() => {
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  renderer.setClearColor(0x000000, 0);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  Object.assign(renderer.domElement.style, {
+    position: 'fixed',
+    inset: '0',
+    zIndex: '-1',
+    pointerEvents: 'none'
+  });
+  document.body.prepend(renderer.domElement);
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 2000);
+  camera.position.z = 5;
+
+  const starCount = 1200;
+  const geometry = new THREE.BufferGeometry();
+  const positions = new Float32Array(starCount * 3);
+  const speeds = new Float32Array(starCount);
+  const spread = 300;
+
+  for (let i = 0; i < starCount; i++) {
+    positions[i * 3 + 0] = (Math.random() * 2 - 1) * spread;
+    positions[i * 3 + 1] = (Math.random() * 2 - 1) * spread;
+    positions[i * 3 + 2] = -Math.random() * 1000;
+    speeds[i] = 0.5 + Math.random() * 2.0;
+  }
+  geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+
+  const material = new THREE.PointsMaterial({
+    color: 0xff2a2a,
+    size: 1.4,
+    sizeAttenuation: true,
+    transparent: true,
+    opacity: 0.95,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false
+  });
+
+  const stars = new THREE.Points(geometry, material);
+  scene.add(stars);
+
+  function animate() {
+    requestAnimationFrame(animate);
+    const pos = geometry.attributes.position.array;
+    for (let i = 0; i < starCount; i++) {
+      pos[i * 3 + 2] += speeds[i] * 0.5;
+      if (pos[i * 3 + 2] > camera.position.z) {
+        pos[i * 3 + 0] = (Math.random() * 2 - 1) * spread;
+        pos[i * 3 + 1] = (Math.random() * 2 - 1) * spread;
+        pos[i * 3 + 2] = -1000;
+      }
+    }
+    geometry.attributes.position.needsUpdate = true;
+    renderer.render(scene, camera);
+  }
+  animate();
+
+  window.addEventListener('resize', () => {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+  });
+})();
+</script>
+</body>
+</html>
